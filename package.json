@@ -1,14 +1,28 @@
 {
-  "name": "App",
+  "name": "ShamApp",
+  "productName": "ShamApp",
   "version": "1.0.0",
   "main": "./electron/main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder"
   },
   "devDependencies": {
-    "electron": "^45.5.0"
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
   },
   "dependencies": {
     "three": "^0.187.0"
+  },
+  "build": {
+    "appId": "com.shamrock.ShamApp",
+    "productName": "ShamApp",
+
+    "win": {
+      "target": "nsis",
+      "icon": "electron/icon.jpg"
+    }
   }
+
 }
+

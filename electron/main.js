@@ -10,7 +10,7 @@ const {
     ipcMain
 } = require("electron");
 
-
+app.setName="ShamApp"
 let mainWindow;
 let tray;
 
@@ -89,7 +89,7 @@ function createWindow() {
 
         if (!app.isQuiting) {
             new Notification({
-                title: "Reminder",
+                title: "ShamApp",
                      body: "Closed to tray"
                         }).show();
             event.preventDefault();
@@ -164,7 +164,7 @@ app.whenReady().then(() => {
         }
     ]);
 
-    tray.setToolTip("My Electron App");
+    tray.setToolTip("ShamApp");
     tray.setContextMenu(contextMenu);
 
     // Double-click tray icon
@@ -174,6 +174,13 @@ app.whenReady().then(() => {
 
     });
 });
+
+
+
+
+
+
+
 
 ipcMain.handle("open-settings", () => {
 
