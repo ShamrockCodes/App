@@ -1,0 +1,14 @@
+{
+  "name": "App",
+  "version": "1.0.0",
+  "main": "./electron/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.5.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}
