@@ -4,6 +4,9 @@ const {
     Tray,
     Menu,
     globalShortcut,
+    Notification,
+    desktopCapturer,
+    screen,
     ipcMain
 } = require("electron");
 
@@ -51,6 +54,17 @@ const menu = Menu.buildFromTemplate([
       },
       {
         role: "toggleDevTools"
+      },{
+        label: "Settings",
+        click : () => {
+            const settingsWindow =
+        new BrowserWindow({
+            width: 500,
+            height: 400
+        });
+
+    settingsWindow.loadFile("settingsWindow.html");
+        }
       }
     ]
   }
@@ -60,7 +74,7 @@ Menu.setApplicationMenu(menu);
 
 
 function createWindow() {
-
+    
     mainWindow = new BrowserWindow({
         width: 1000,
         height: 700,
@@ -74,7 +88,10 @@ function createWindow() {
     mainWindow.on("close", (event) => {
 
         if (!app.isQuiting) {
-
+            new Notification({
+                title: "Reminder",
+                     body: "Closed to tray"
+                        }).show();
             event.preventDefault();
 
             mainWindow.hide();
@@ -83,7 +100,10 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+    const displays = screen.getAllDisplays();
 
+
+    
     createWindow();
     globalShortcut.register(
         "Alt+S",
