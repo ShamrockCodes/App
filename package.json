@@ -1,6 +1,8 @@
 {
   "name": "ShamApp",
   "productName": "ShamApp",
+  "author": "Shamrock",
+  "description": "A Simple electron app",
   "version": "1.0.0",
   "main": "./electron/main.js",
   "scripts": {
@@ -12,17 +14,19 @@
     "electron-builder": "^26.18.0"
   },
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "three": "^0.187.0"
   },
   "build": {
     "appId": "com.shamrock.ShamApp",
     "productName": "ShamApp",
-
     "win": {
       "target": "nsis",
-      "icon": "electron/icon.jpg"
+      "icon": "./electron/icon.ico"
+    },
+    "nsis": {
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     }
   }
-
 }
-
